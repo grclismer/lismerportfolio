@@ -1,0 +1,28 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "services": {
+    "frontend": {
+      "root": ".",
+      "framework": "vite"
+    },
+    "contact_api": {
+      "root": ".",
+      "runtime": "container",
+      "entrypoint": "php-api/Dockerfile"
+    }
+  },
+  "rewrites": [
+    {
+      "source": "/api/contact",
+      "destination": {
+        "service": "contact_api"
+      }
+    },
+    {
+      "source": "/(.*)",
+      "destination": {
+        "service": "frontend"
+      }
+    }
+  ]
+}

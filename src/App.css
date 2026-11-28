@@ -418,8 +418,10 @@
 
 .project-grid {
   display: grid;
+  width: min(100%, 1100px);
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 22px;
+  gap: 28px 30px;
+  margin-inline: auto;
 }
 
 .project-reveal,
@@ -429,15 +431,28 @@
 
 .project-art {
   position: relative;
+  display: flex;
+  justify-content: center;
   overflow: hidden;
   border: 1px solid rgba(255, 255, 255, 0.09);
-  border-radius: 21px;
+  border-radius: 19px;
   background: #111116;
+}
+
+.project-art--mobile {
+  padding: 20px 12px;
+  background:
+    radial-gradient(ellipse at 50% 50%, rgba(119, 105, 166, 0.14), transparent 68%),
+    #111116;
 }
 
 .project-holo {
   display: block;
   transition: filter 220ms ease;
+}
+
+.project-holo--mobile {
+  flex: none;
 }
 
 .project-number {
@@ -457,7 +472,7 @@
 }
 
 .project-meta {
-  padding: 20px 2px 0;
+  padding: 16px 2px 0;
 }
 
 .project-title-row {
@@ -467,10 +482,11 @@
 }
 
 .project-category {
-  margin: 0 0 8px;
+  margin: 0 0 9px;
   color: #8e8996;
-  font-size: 8px;
-  letter-spacing: 0.13em;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
 }
 
 .project-title-row h3 {
@@ -492,11 +508,11 @@
 }
 
 .project-description {
-  min-height: 42px;
+  min-height: 64px;
   margin-top: 9px;
   color: #96919e;
-  font-size: 11px;
-  line-height: 1.65;
+  font-size: 13px;
+  line-height: 1.7;
 }
 
 .project-tags {
@@ -507,11 +523,11 @@
 }
 
 .project-tags span {
-  padding: 6px 9px;
+  padding: 6px 10px;
   border: 1px solid rgba(255, 255, 255, 0.09);
   border-radius: 999px;
   color: #aaa5b2;
-  font-size: 9px;
+  font-size: 10px;
 }
 
 .all-work-link {
@@ -919,6 +935,10 @@
 
   .project-description {
     min-height: 0;
+  }
+
+  .project-art--mobile {
+    padding-block: 16px;
   }
 
   .contact-layout {

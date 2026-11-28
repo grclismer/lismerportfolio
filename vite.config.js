@@ -19,4 +19,13 @@ export default defineConfig({
       '@': path.resolve(rootDir, './src'),
     },
   },
+  server: {
+    proxy: {
+      '/api/contact': {
+        target: 'http://127.0.0.1:8000',
+        changeOrigin: true,
+        rewrite: () => '/php-api/contact.php',
+      },
+    },
+  },
 })

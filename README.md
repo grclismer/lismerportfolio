@@ -1,24 +1,50 @@
 # React + Vite
 
-## Contact form on Vercel
+## Contact form with PHP Mailer
 
-The contact form sends its fields to the Vercel serverless function in
-`api/contact.js`. The function uses Nodemailer and Gmail SMTP; it does not run
-inside the browser.
+The React form posts to `/api/contact`. Locally, Vite proxies that request to
+`php-api/contact.php`. In production, Vercel Services routes it to the PHP
+container defined in `php-api/Dockerfile`; the Vite frontend and PHP API deploy
+together from this repository. Vercel's Container Runtime and Services are
+currently in beta ([Container Runtime](https://vercel.com/docs/functions/runtimes/container),
+[Services](https://vercel.com/docs/services)).
 
-1. Enable 2-Step Verification on the Gmail account used to send messages, then
-   create a Google App Password for mail.
-2. In Vercel, open **Project Settings → Environment Variables** and add:
-   - `GMAIL_USER` — the Gmail account used for SMTP.
-   - `GMAIL_APP_PASSWORD` — the Google App Password (keep this private).
-   - `CONTACT_TO_EMAIL` — the inbox that should receive contact messages.
-3. Add the variables to Production (and Preview/Development if those deployments
-   should send mail), then redeploy.
+### Run the contact form locally
 
-Never put an app password in React code, a `VITE_` variable, or a committed
-`.env` file. `.env.example` only documents the variable names. To test Vercel
-functions locally, use `npx vercel dev` after linking the project and pulling
-its environment variables with the Vercel CLI.
+1. Install PHP and Composer (XAMPP's PHP works on Windows), then run
+   `composer install` from the repository root.
+2. Copy `.env.example` to `.env` if you do not already have a local `.env`.
+   Set `GMAIL_APP_PASSWORD` to a Google App Password. Keep `.env` private; it is
+   ignored by Git.
+3. In one terminal at the repository root, start the PHP server:
+   `C:\xampp\php\php.exe -S 127.0.0.1:8000 -t .`
+4. In a second terminal, run `npm run dev`. The form now reaches PHPMailer
+   through the Vite proxy.
+
+Enable 2-Step Verification on the Gmail account before creating its App
+Password. The app password is only read by PHP and must never be placed in a
+`VITE_` variable or browser code.
+
+### Deploy on Vercel
+
+The root `vercel.json` declares the Vite frontend and PHP container as services
+and routes `/api/contact` to the PHP service. Push the repository to the Vercel
+project to deploy both services together; no PHP terminal or separate PHP host
+is needed for visitors.
+
+Add these server-side environment variables in the Vercel project settings:
+
+- `GMAIL_USER`
+- `GMAIL_APP_PASSWORD`
+- `CONTACT_TO_EMAIL`
+- `CONTACT_ALLOWED_ORIGINS` — comma-separated exact site origins, including
+  `https://lismerjohnnadonza.vercel.app` and any custom domain
+
+Set the variables for the Production environment (and Preview too if you want
+to test preview deployments), then redeploy. Keep the Gmail App Password
+private; never use a `VITE_` variable for SMTP credentials. The frontend calls
+the same-origin `/api/contact` route, so `VITE_CONTACT_API_URL` is not needed.
+PHPMailer uses Gmail SMTP over SSL on port 465.
 
 This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
 

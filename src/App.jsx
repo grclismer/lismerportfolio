@@ -2,7 +2,6 @@ import { useEffect, useState } from 'react'
 import {
   ArrowRight,
   Mail,
-  MoveUpRight,
   Send,
 } from 'lucide-react'
 import profilePhoto from './assets/myprofile_transparent.png'
@@ -49,39 +48,45 @@ const skillLogos = skills.map((skill) => ({
 const projects = [
   {
     number: '01',
-    category: 'CONCERN TRACKING',
+    category: 'WEB APP',
     title: 'ConcernTrack',
-    description: 'Selected interface screenshots from the ConcernTrack project.',
+    description: 'Hackathon project for reporting student concerns at Global Reciprocal Colleges and routing them to school offices such as OSA, the Registrar, and IT.',
     artwork: concernTrackImage,
     preset: 'cosmos',
-    tags: ['Project UI', 'Web app'],
+    repository: 'https://github.com/grclismer/ConcernTracker',
+    tags: ['Hackathon', 'Web app'],
   },
   {
     number: '02',
-    category: 'E-COMMERCE APP',
+    category: 'MOBILE APP',
     title: 'Ecommerce App',
-    description: 'Selected interface screenshots from my e-commerce app project.',
+    description: 'School project for browsing vintage collectibles, from classic game consoles and old coins to Manny Pacquiao boxing memorabilia.',
     artwork: ecommerceImage,
     preset: 'stars',
-    tags: ['Project UI', 'E-commerce'],
+    repository: 'https://github.com/grclismer/BMCFinalProjectFinalProject',
+    isMobile: true,
+    tags: ['School project', 'E-commerce'],
   },
   {
     number: '03',
     category: 'MOBILE APP',
     title: 'Konek App',
-    description: 'Selected interface screenshots from the Konek App project.',
+    description: 'School project for a social platform inspired by Instagram, Facebook, and TikTok, with short-form Reels-style videos.',
     artwork: konekImage,
     preset: 'glitter',
-    tags: ['Project UI', 'Mobile app'],
+    repository: 'https://github.com/grclismer/AMC-KONEK',
+    isMobile: true,
+    tags: ['School project', 'Social media'],
   },
   {
     number: '04',
-    category: 'BUSINESS WEBSITE',
+    category: 'WEB APP',
     title: 'Raflora Enterprise',
-    description: 'Selected website screenshots from the Raflora Enterprise project.',
+    description: 'Capstone project where I served as lead programmer. The platform handles online bookings for floral design and event decor for birthdays, corporate events, New Year, and Christmas.',
     artwork: rafloraImage,
     preset: 'cosmos',
-    tags: ['Project UI', 'Website'],
+    repository: 'https://github.com/grclismer/Deployment-Raflora',
+    tags: ['Capstone', 'Web app'],
   },
 ]
 
@@ -187,7 +192,7 @@ function App() {
       })
       if (!response.headers.get('content-type')?.includes('application/json')) {
         throw new Error(
-          'The contact service is unavailable. Use the deployed site or run `npx vercel dev` locally.',
+          'The contact service is unavailable. Please try again later or email lismerjohnnadonza@gmail.com directly.',
         )
       }
       const result = await response.json()
@@ -357,11 +362,11 @@ function App() {
         <section className="work-section page-width content-section" id="projects">
           <div className="work-heading">
             <div className="section-heading">
-              <p className="eyebrow"><span>03 — SELECTED CONCEPTS</span></p>
+              <p className="eyebrow"><span>03 — SELECTED PROJECTS</span></p>
               <h2>Made to be explored.</h2>
             </div>
             <p className="work-note">
-              A few placeholders for the work, experiments, and ideas to come.
+              A selection of school, hackathon, and capstone projects.
             </p>
           </div>
           <div className="project-grid">
@@ -377,21 +382,21 @@ function App() {
                 once
               >
                 <article className="project-card">
-                  <div className="project-art">
+                  <div className={`project-art${project.isMobile ? ' project-art--mobile' : ''}`}>
                     <HoloCard
                       image={project.artwork}
                       alt={`${project.title} project screenshot`}
                       preset={project.preset}
-                      intensity={0.62}
-                      edgeSparkle={0.55}
-                      glare={0.3}
+                      intensity={0.15}
+                      edgeSparkle={0.04}
+                      glare={0.08}
                       width={360}
                       radius={20}
                       tiltMax={8}
-                      hoverScale={1.025}
+                      hoverScale={1.015}
                       idle
-                      className="project-holo"
-                      style={{ width: '100%', aspectRatio: '10 / 7' }}
+                      className={`project-holo${project.isMobile ? ' project-holo--mobile' : ''}`}
+                      style={{ width: project.isMobile ? 'min(100%, 176px)' : 'min(100%, 480px)' }}
                     />
                     <span className="project-number">{project.number}</span>
                   </div>
@@ -401,9 +406,23 @@ function App() {
                         <p className="project-category">{project.category}</p>
                         <h3>{project.title}</h3>
                       </div>
-                      <span className="project-arrow" aria-hidden="true">
-                        <MoveUpRight size={17} />
-                      </span>
+                      <a
+                        className="project-arrow"
+                        href={project.repository}
+                        target="_blank"
+                        rel="noreferrer"
+                        aria-label={`View ${project.title} repository on GitHub`}
+                      >
+                        <svg
+                          viewBox="0 0 24 24"
+                          width="17"
+                          height="17"
+                          fill="currentColor"
+                          aria-hidden="true"
+                        >
+                          <path d="M12 .297a12 12 0 0 0-3.79 23.4c.6.11.82-.26.82-.58v-2.23c-3.34.73-4.04-1.42-4.04-1.42-.55-1.39-1.33-1.76-1.33-1.76-1.09-.75.08-.74.08-.74 1.2.08 1.83 1.24 1.83 1.24 1.07 1.83 2.8 1.3 3.48.99.11-.78.42-1.3.76-1.6-2.67-.3-5.47-1.34-5.47-5.95 0-1.31.47-2.38 1.24-3.22-.12-.3-.54-1.52.12-3.17 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.29-1.55 3.3-1.23 3.3-1.23.66 1.65.24 2.87.12 3.17.77.84 1.24 1.91 1.24 3.22 0 4.62-2.8 5.64-5.48 5.94.43.37.81 1.1.81 2.22v3.29c0 .32.22.69.83.57A12.002 12.002 0 0 0 12 .297" />
+                        </svg>
+                      </a>
                     </div>
                     <p className="project-description">{project.description}</p>
                     <div className="project-tags">
