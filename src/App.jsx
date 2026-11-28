@@ -6,6 +6,10 @@ import {
   Send,
 } from 'lucide-react'
 import profilePhoto from './assets/myprofile_transparent.png'
+import concernTrackImage from './assets/projects/ConcernTrack/concerntrack-1.png'
+import ecommerceImage from './assets/projects/Ecommerce_App/eccomerce-1.jpg'
+import konekImage from './assets/projects/Konek_App/konek-1.jpg'
+import rafloraImage from './assets/projects/Raflora Enterprise/raflora-1.png'
 import './App.css'
 import Aurora from './components/Aurora.jsx'
 import FadeContent from './components/FadeContent.jsx'
@@ -42,68 +46,42 @@ const skillLogos = skills.map((skill) => ({
   title: skill,
 }))
 
-const makeArtwork = (label, accent, secondary) => {
-  const svg = `
-    <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="840" viewBox="0 0 1200 840">
-      <defs>
-        <linearGradient id="wash" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stop-color="#18171f"/>
-          <stop offset="1" stop-color="#08090d"/>
-        </linearGradient>
-        <radialGradient id="light" cx="70%" cy="20%" r="80%">
-          <stop offset="0" stop-color="${accent}" stop-opacity=".72"/>
-          <stop offset="1" stop-color="${accent}" stop-opacity="0"/>
-        </radialGradient>
-        <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stop-color="#ffffff" stop-opacity=".22"/>
-          <stop offset="1" stop-color="#ffffff" stop-opacity=".02"/>
-        </linearGradient>
-      </defs>
-      <rect width="1200" height="840" fill="url(#wash)"/>
-      <rect width="1200" height="840" fill="url(#light)"/>
-      <circle cx="850" cy="370" r="220" fill="${secondary}" fill-opacity=".12"/>
-      <path d="M-40 660C180 510 310 710 515 510s315-130 475-260 250-72 320-12" fill="none" stroke="${accent}" stroke-opacity=".46" stroke-width="2"/>
-      <path d="M-30 730C170 580 330 780 540 580s315-110 470-240 250-55 330-5" fill="none" stroke="${secondary}" stroke-opacity=".4" stroke-width="1.5"/>
-      <rect x="100" y="100" width="1000" height="640" rx="34" fill="url(#glass)" stroke="#ffffff" stroke-opacity=".18"/>
-      <path d="M100 180h1000" stroke="#ffffff" stroke-opacity=".14"/>
-      <circle cx="146" cy="140" r="7" fill="${accent}"/>
-      <circle cx="170" cy="140" r="7" fill="#ffffff" fill-opacity=".35"/>
-      <circle cx="194" cy="140" r="7" fill="#ffffff" fill-opacity=".18"/>
-      <text x="600" y="475" fill="#ffffff" fill-opacity=".88" font-family="Arial, sans-serif" font-size="54" letter-spacing="12" text-anchor="middle">${label}</text>
-      <text x="600" y="530" fill="#ffffff" fill-opacity=".48" font-family="Arial, sans-serif" font-size="18" letter-spacing="5" text-anchor="middle">A DIGITAL CONCEPT</text>
-    </svg>
-  `
-
-  return `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`
-}
-
 const projects = [
   {
     number: '01',
-    category: 'WEB EXPERIENCE',
-    title: 'Stillroom',
-    description: 'A quiet, tactile home for independent creative work.',
-    artwork: makeArtwork('STILLROOM', '#b6a4ff', '#7cebd1'),
+    category: 'CONCERN TRACKING',
+    title: 'ConcernTrack',
+    description: 'Selected interface screenshots from the ConcernTrack project.',
+    artwork: concernTrackImage,
     preset: 'cosmos',
-    tags: ['Creative direction', 'React'],
+    tags: ['Project UI', 'Web app'],
   },
   {
     number: '02',
-    category: 'PRODUCT DESIGN',
-    title: 'Orbit',
-    description: 'A more human way to make sense of everyday finances.',
-    artwork: makeArtwork('ORBIT', '#81d9ff', '#b7a4ff'),
+    category: 'E-COMMERCE APP',
+    title: 'Ecommerce App',
+    description: 'Selected interface screenshots from my e-commerce app project.',
+    artwork: ecommerceImage,
     preset: 'stars',
-    tags: ['Product design', 'Interaction'],
+    tags: ['Project UI', 'E-commerce'],
   },
   {
     number: '03',
-    category: 'INTERACTIVE STORY',
-    title: 'Fieldnotes',
-    description: 'A small digital field guide for curious minds.',
-    artwork: makeArtwork('FIELDNOTES', '#f1bf8a', '#8dd8cb'),
+    category: 'MOBILE APP',
+    title: 'Konek App',
+    description: 'Selected interface screenshots from the Konek App project.',
+    artwork: konekImage,
     preset: 'glitter',
-    tags: ['Art direction', 'Motion'],
+    tags: ['Project UI', 'Mobile app'],
+  },
+  {
+    number: '04',
+    category: 'BUSINESS WEBSITE',
+    title: 'Raflora Enterprise',
+    description: 'Selected website screenshots from the Raflora Enterprise project.',
+    artwork: rafloraImage,
+    preset: 'cosmos',
+    tags: ['Project UI', 'Website'],
   },
 ]
 
@@ -402,7 +380,7 @@ function App() {
                   <div className="project-art">
                     <HoloCard
                       image={project.artwork}
-                      alt={`${project.title} project concept artwork`}
+                      alt={`${project.title} project screenshot`}
                       preset={project.preset}
                       intensity={0.62}
                       edgeSparkle={0.55}
@@ -420,7 +398,7 @@ function App() {
                   <div className="project-meta">
                     <div className="project-title-row">
                       <div>
-                        <p className="project-category">{project.category} · CONCEPT</p>
+                        <p className="project-category">{project.category}</p>
                         <h3>{project.title}</h3>
                       </div>
                       <span className="project-arrow" aria-hidden="true">
